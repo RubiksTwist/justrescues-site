@@ -2,7 +2,7 @@ import { getStore } from "@netlify/blobs";
 
 const MAX_EVENT_BYTES = 1024;
 const MAX_FIELD_LENGTH = 160;
-const SURFACES = new Set(["catalog_card", "dog_detail", "rescue_page", "rescue_page_card"]);
+const SURFACES = new Set(["catalog_card", "collection_card", "dog_detail", "rescue_page", "rescue_page_card"]);
 const KINDS = new Set(["application", "original_listing", "rescue_catalog", "rescue_website"]);
 
 function text(value) {
