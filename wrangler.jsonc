@@ -1,0 +1,37 @@
+// The public site: the static catalog bundle, plus a Worker that records
+// outbound referral clicks and resolves directory URLs the way Netlify did.
+// site_release.py copies this file to the root of each release bundle.
+{
+  "name": "justrescues",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Every release deploys this file, so the domain routes live here; a deploy
+  // without them would detach the domain. They serve traffic only once the
+  // zone's DNS records are proxied. The apex-to-www redirect is a zone
+  // redirect rule, so the Worker has no host logic.
+  "routes": [
+    { "pattern": "www.justrescues.com/*", "zone_name": "justrescues.com" },
+    { "pattern": "justrescues.com/*", "zone_name": "justrescues.com" }
+  ],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Exact file paths (hashed JS and CSS, images, "about/index.html") are
+    // served as assets. Every other path reaches the Worker, which serves the
+    // directory URLs pages link to ("/about/") from "/about/index.html" and
+    // 301s "/about" to "/about/".
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/outbound-click", "/.netlify/functions/outbound-click"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "justrescues",
+      "database_id": "62261f78-dbea-4313-87a8-e469f7f5497d",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ h1 { max-width:760px; font-size:clamp(36px,7vw,68px); margin:8px 0 14px; }
 .breed-rail { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:8px; }
 .breed-scroll { width:42px; height:42px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--paper); color:var(--green); font-size:22px; line-height:1; }
 .breed-scroll:hover,.breed-scroll:focus-visible { background:var(--mint); }
-.breed-choices { display:flex; gap:8px; overflow-x:auto; scroll-behavior:smooth; scroll-snap-type:x proximity; padding:2px; scrollbar-width:none; }
+.breed-choices { display:flex; gap:8px; overflow-x:auto; scroll-behavior:smooth; scroll-snap-type:x proximity; padding:2px; scroll-padding-inline:2px; scrollbar-width:none; }
 .breed-choices::-webkit-scrollbar { display:none; }
 .breed-choice { flex:0 0 132px; min-height:100px; padding:8px 6px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; text-align:center; color:var(--ink); text-decoration:none; border:1px solid transparent; border-radius:15px; scroll-snap-align:start; }
 .breed-choice:hover,.breed-choice:focus-visible { background:var(--paper); border-color:var(--line); box-shadow:0 8px 22px rgba(24,35,28,.08); }
@@ -227,8 +227,18 @@ body:has(.ops-shell) .notice { background:var(--ops-amber-bg); border-left-color
 body:has(.ops-shell) .notice.danger { background:var(--ops-red-bg); border-left-color:var(--ops-red); }
 body:has(.ops-shell) .ops-details { border-color:var(--ops-line); }
 
+@font-face { font-family:"League Spartan"; font-style:normal; font-weight:400 800; font-display:swap; src:url("fonts/league-spartan-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"League Spartan"; font-style:normal; font-weight:400 800; font-display:swap; src:url("fonts/league-spartan-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Montserrat"; font-style:normal; font-weight:400 700; font-display:swap; src:url("fonts/montserrat-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Montserrat"; font-style:normal; font-weight:400 700; font-display:swap; src:url("fonts/montserrat-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:"Montserrat"; font-style:italic; font-weight:700; font-display:swap; src:url("fonts/montserrat-italic-latin.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:"Montserrat"; font-style:italic; font-weight:700; font-display:swap; src:url("fonts/montserrat-italic-latin-ext.woff2") format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @media (min-width:901px) { .home-search { grid-template-columns:1.4fr repeat(4,minmax(92px,.75fr)) auto; } }
 .browse-link { text-align:center; margin:0 0 40px; }
+.pet-facts-title { font-size:22px; margin:24px 0 10px; }
+.pet-facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px 20px; margin:0 0 24px; }
+.pet-facts dt { color:var(--muted); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.pet-facts dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
 html.holiday { --holly:#CC0000; --evergreen:#1E4D2B; --moss:var(--evergreen); --green:var(--evergreen); --muted:#3D5544; --clay:var(--holly); --rose:var(--holly); --mint:#E7EFE8; }
 html.holiday .wordmark { letter-spacing:-.03em; } html.holiday .wordmark .just { color:var(--ink); } html.holiday .wordmark .rescues { color:var(--holly); }
 html.holiday .eyebrow,html.holiday .eyebrow a { color:var(--holly); }

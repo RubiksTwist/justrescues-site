@@ -1,0 +1,5 @@
+wrangler.jsonc
+worker/
+migrations/
+node_modules/
+.wrangler/
