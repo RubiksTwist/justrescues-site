@@ -47,7 +47,7 @@ button,.button { background:var(--green); color:white; border:0; cursor:pointer;
 .photo-link { display:block; color:inherit; text-decoration:none; }
 .card-body { padding:17px; }
 .card h3 { font:700 25px/1.15 Georgia,serif; margin:4px 0 8px; }
-.card h3 a { color:var(--ink); text-decoration:none; }
+.card h3 a { display:inline-block; color:var(--ink); text-decoration:none; }
 .traits { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
 .pill { background:var(--mint); color:var(--green); padding:4px 9px; border-radius:999px; font-size:13px; }
 .notice { border-left:4px solid var(--amber); background:#fff5dd; padding:12px 15px; margin:14px 0; }
@@ -167,6 +167,7 @@ header { background:var(--cream); border:0; }
 .home-search button[type="submit"],.button { min-height:44px; }
 .footer-links { display:flex; flex-wrap:wrap; gap:0 24px; margin-bottom:8px; }
 .footer-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--blush); font-weight:600; }
+.footer-links a:focus-visible { outline-color:var(--blush); }
 .button.secondary:hover { background:var(--mint); }
 .popular-breeds { padding:8px 0; scroll-margin-top:4px; } .popular-breeds .eyebrow,.result-head .eyebrow { color:var(--clay); } .breed-choice { border-radius:0; } .breed-choice:hover,.breed-choice:focus-visible { background:var(--paper); border-color:var(--line); box-shadow:none; } .breed-choice .breed-icon { color:var(--moss); }
 .breed-choice[aria-current="true"],.breed-choice[aria-current="true"]:hover { background:var(--paper); border-color:var(--moss); box-shadow:inset 0 -4px 0 var(--moss); }
@@ -178,7 +179,7 @@ header { background:var(--cream); border:0; }
 @media (max-width:900px) { .search { grid-template-columns:1fr 1fr; } .grid { grid-template-columns:1fr 1fr; } }
 @media (max-width:1050px) { .ops-row { grid-template-columns:1fr 1fr 1fr; } .summary-grid,.inbox-summary,.facts { grid-template-columns:1fr 1fr; } }
 @media (max-width:700px) { .about-page { padding-top:34px; } .about-section,.about-section.reverse { grid-template-columns:1fr; padding:8px 12px; } .about-section.reverse .about-copy,.about-section.reverse .about-photo { order:initial; } .about-photo { width:min(100%,300px); } }
-@media (max-width:620px) { .grid,.rescue-list,.detail,.search,.ops-row,.summary-grid,.inbox-summary,.facts { grid-template-columns:1fr; } .approval-card,.attention-card { align-items:flex-start; flex-direction:column; } .ops-primary,.ops-secondary { width:100%; text-align:center; } .breed-choice { flex-basis:104px; min-height:92px; } .breed-choice .breed-icon { width:48px; height:48px; } .breed-scroll { width:44px; height:44px; } .card-body { padding-top:6px; } .card h3 { margin-top:0; } .card .eyebrow { display:flex; } .card .eyebrow a { display:inline-flex; align-items:center; min-height:44px; } .detail { padding-top:4px; } .detail .eyebrow a { display:inline-block; line-height:20px; padding:12px 0; margin:-12px 0; } .run-table { display:block; overflow-x:auto; } }
+@media (max-width:620px) { .grid,.rescue-list,.detail,.search,.ops-row,.summary-grid,.inbox-summary,.facts { grid-template-columns:1fr; } .approval-card,.attention-card { align-items:flex-start; flex-direction:column; } .ops-primary,.ops-secondary { width:100%; text-align:center; } .breed-choice { flex-basis:104px; min-height:92px; } .breed-choice .breed-icon { width:48px; height:48px; } .breed-scroll { width:44px; height:44px; } .card-body { padding-top:6px; } .card h3 { margin-top:8px; } .card .eyebrow { display:flex; } .card .eyebrow a { display:inline-flex; align-items:center; min-height:44px; } .detail { padding-top:4px; } .detail .eyebrow a { display:inline-block; line-height:20px; padding:12px 0; margin:-12px 0; } .run-table { display:block; overflow-x:auto; } }
 @media (max-width:360px) { .shell { width:min(1180px,calc(100% - 24px)); } .nav { min-height:84px; gap:8px; } .brand { gap:8px; } .logo-placeholder { width:54px; height:54px; } .wordmark { font-size:27px; } .canva-home { padding-top:24px; } .hero-left-art { height:135px; } .hero-right-art { height:156px; } .home-tagline { white-space:normal; } .home-search { padding:12px; } }
 .nav-toggle { display:none; }
 @media (max-width:820px) { .nav-toggle { display:grid; place-items:center; width:46px; height:46px; padding:0; border:0; border-radius:0; background:transparent; color:var(--moss); font-size:32px; line-height:1; } .nav-links { display:none; position:absolute; z-index:10; top:calc(100% - 12px); right:0; min-width:190px; padding:18px; flex-direction:column; gap:18px; background:var(--paper); border:1px solid var(--line); border-radius:16px; box-shadow:0 12px 28px rgba(0,0,0,.14); } .nav-links.is-open { display:flex; } }
