@@ -47,22 +47,14 @@ async function recordOutboundClick(request, env, ctx) {
   return noContent();
 }
 
-/** Resolves a path that is not an exact asset: "/x/" serves "/x/index.html", "/x" redirects to "/x/". */
-async function serveDirectory(request, env, url) {
-  if (url.pathname.endsWith("/")) {
-    const page = await env.ASSETS.fetch(new Request(new URL(`${url.pathname}index.html`, url), request));
-    if (page.ok) return page;
-  } else {
-    const page = await env.ASSETS.fetch(new Request(new URL(`${url.pathname}/index.html`, url), { method: "HEAD" }));
-    if (page.ok) return Response.redirect(new URL(`${url.pathname}/${url.search}`, url), 301);
-  }
-  return new Response(NOT_FOUND_PAGE, { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
-}
+const notFound = () => new Response(NOT_FOUND_PAGE, { status: 404, headers: { "content-type": "text/html; charset=utf-8" } });
 
+// Pages and files are served from the static assets before this Worker runs (see wrangler.jsonc), so a request
+// reaches it only for the click endpoints or a path with no file.
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (OUTBOUND_CLICK_PATHS.has(url.pathname)) return recordOutboundClick(request, env, ctx);
-    return serveDirectory(request, env, url);
+    return notFound();
   },
 };

@@ -1,5 +1,5 @@
 // The public site: the static catalog bundle, plus a Worker that records
-// outbound referral clicks and resolves directory URLs the way Netlify did.
+// outbound referral clicks and answers 404 for paths with no file.
 // site_release.py copies this file to the root of each release bundle.
 {
   "name": "justrescues",
@@ -17,12 +17,11 @@
   ],
   "assets": {
     "directory": ".",
-    "binding": "ASSETS",
-    // Exact file paths (hashed JS and CSS, images, "about/index.html") are
-    // served as assets. Every other path reaches the Worker, which serves the
-    // directory URLs pages link to ("/about/") from "/about/index.html" and
-    // 301s "/about" to "/about/".
-    "html_handling": "none",
+    // Pages link to directory URLs ("/about/"), which the assets serve from
+    // "about/index.html" without running the Worker, so page views don't count
+    // toward the Workers request limit. "/about" and "/about/index.html" get a
+    // 307 to "/about/". Only paths with no file reach the Worker.
+    "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
     "run_worker_first": ["/api/outbound-click", "/.netlify/functions/outbound-click"]
   },
