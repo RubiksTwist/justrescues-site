@@ -1,0 +1,8 @@
+# Workers Static Assets serve pages as "text/html" with no charset. Every page
+# is a directory URL ("/", "/about/", "/dogs/<id>/"), so these two patterns
+# match pages and no data, style or script file. site_release.py copies this
+# file to the root of each release bundle.
+/
+  Content-Type: text/html; charset=utf-8
+/*/
+  Content-Type: text/html; charset=utf-8
