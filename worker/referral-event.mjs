@@ -1,7 +1,7 @@
 // The approved referral fields and their rules. The Worker applies them to
 // each click; scripts/import_outbound_referrals.mjs applies them to imports.
 const MAX_FIELD_LENGTH = 160;
-const SURFACES = new Set(["catalog_card", "collection_card", "dog_detail", "rescue_page", "rescue_page_card"]);
+const SURFACES = new Set(["catalog_card", "collection_card", "dog_detail", "pet_window", "rescue_page", "rescue_page_card"]);
 const KINDS = new Set(["application", "original_listing", "rescue_catalog", "rescue_website"]);
 
 function text(value) {
