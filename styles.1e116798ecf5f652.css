@@ -237,6 +237,8 @@ body:has(.ops-shell) .ops-details { border-color:var(--ops-line); }
 @media (min-width:901px) { .home-search { grid-template-columns:1.4fr repeat(4,minmax(92px,.75fr)) auto; } }
 .browse-link { text-align:center; margin:0 0 40px; }
 .card:focus { outline:none; }
+.active-filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; } .active-filters:empty { display:none; }
+.active-filter,.active-filter:hover { width:auto; min-height:44px; padding:8px 14px; border:1px solid var(--moss); border-radius:999px; background:var(--paper); color:var(--moss); font:600 14px/1.2 "Montserrat",Arial,sans-serif; } .active-filter span { margin-left:.3em; font-size:18px; line-height:1; }
 .typeahead-kind { margin-left:.4em; color:var(--muted); font-weight:400; }
 .pet-facts-title { font-size:22px; margin:24px 0 10px; }
 .pet-facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px 20px; margin:0 0 24px; }
